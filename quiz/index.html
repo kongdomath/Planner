@@ -230,7 +230,7 @@ window.__errors=[];
 window.addEventListener('error',function(e){window.__errors.push(String(e.message||e));});
 window.addEventListener('unhandledrejection',function(e){window.__errors.push(String(e.reason));});
 </script>
-<script src="data.js?v=8"></script>
+<script src="data.js?v=9"></script>
 <script>
 (function(){
   "use strict";
@@ -254,7 +254,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     return {
       status:{}, inputs:{}, graded:{}, revealed:{}, fix:{},
       tab:'note',
-      notePart:'신론', noteUnit:1, noteMode:'cover', noteWeak:false,
+      notePart:'신론', noteUnit:1, noteMode:'cover', noteWeak:false, noteRetry:[],
       quizDim:'quiz', quiz:'all', quizPart:'신론', quizNo:'all', quizMode:'fill',
       rand:false, quizWeak:false, rnd:{}, retry:[],
       statSort:'review', summaryFor:null
@@ -330,9 +330,21 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
 
   /* ---------- visible sets ---------- */
   function visibleNotes(){
+    if(S.noteRetry&&S.noteRetry.length){
+      var set={}; S.noteRetry.forEach(function(id){ set[id]=1; });
+      return NOTES.filter(function(n){ return set[n.id]; });
+    }
     var list=NOTES.filter(function(n){ return n.part===S.notePart&&n.unit===S.noteUnit; });
     if(S.noteWeak) list=list.filter(noteWrong);
     return list;
+  }
+  function noteDoneIn(n){
+    if(S.noteRetry&&S.noteRetry.length){ var g=S.graded[n.id]; return !!(g&&g.__done); }
+    return noteDone(n);
+  }
+  function qDoneIn(q){
+    if(S.retry&&S.retry.length){ var g=S.graded[q.id]; return !!(g&&g.__done); }
+    return qDone(q);
   }
   function visibleQuests(){
     var list=QUESTS.slice();
@@ -354,16 +366,17 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
   }
   function noteSetName(){
     var n=visibleNotes().length;
-    return noteUnitName(S.notePart,S.noteUnit)+' · '+n+'개념'+
-      (S.noteWeak?' (오답만)':'');
+    if(S.noteRetry&&S.noteRetry.length) return '틀린 개념 다시 풀기 · '+n+'개념';
+    return noteUnitName(S.notePart,S.noteUnit)+' · '+n+'개념'+(S.noteWeak?' (오답만)':'');
   }
   function quizSetName(){
     if(S.retry&&S.retry.length) return '틀린 문제 다시 풀기 · '+S.retry.length+'문항';
-    if(S.quizDim==='quiz') return (S.quiz==='all'?'전체 회차 (Quiz 1~11)':'Quiz '+S.quiz)+' · '+visibleQuests().length+'문항';
-    return (S.quizNo==='all'? S.quizPart+' 전체 단원' : noteUnitName(S.quizPart,parseInt(S.quizNo,10)))+' · '+visibleQuests().length+'문항';
+    var tail=' · '+visibleQuests().length+'문항'+(S.quizWeak?' (모름·헷갈림만)':'');
+    if(S.quizDim==='quiz') return (S.quiz==='all'?'전체 회차 (Quiz 1~11)':'Quiz '+S.quiz)+tail;
+    return (S.quizNo==='all'? S.quizPart+' 전체 단원' : noteUnitName(S.quizPart,parseInt(S.quizNo,10)))+tail;
   }
   function setKey(){
-    if(S.tab==='note') return 'note:'+S.notePart+':'+S.noteUnit+':'+S.noteMode+(S.noteWeak?'|w':'');
+    if(S.tab==='note') return 'note:'+(S.noteRetry&&S.noteRetry.length?'retry:'+S.noteRetry.length:S.notePart+':'+S.noteUnit)+(S.noteWeak?'|w':'')+':'+S.noteMode;
     return 'quiz:'+(S.retry&&S.retry.length?'retry:'+S.retry.length:S.quizDim+':'+(S.quizDim==='quiz'?S.quiz:S.quizPart+'-'+S.quizNo))+(S.quizWeak?'|k':'');
   }
 
@@ -477,6 +490,12 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       r2.appendChild(qb);
     }
     f.appendChild(r2);
+    if(S.noteRetry&&S.noteRetry.length){
+      var bar=el('div','retrybar');
+      bar.appendChild(el('span',null,'틀린 개념 '+S.noteRetry.length+'개 다시 푸는 중'));
+      var cbn=el('button',null,'전체로'); cbn.type='button'; cbn.setAttribute('data-noteretryclear','1');
+      bar.appendChild(cbn); f.appendChild(bar);
+    }
     var tip=el('p','hint',S.noteMode==='cover'
       ? '빈칸 칩을 탭하면 답이 열리고, 다시 탭하면 가려집니다.'
       : '빈칸에 입력하고 채점을 누르면 맞음(✓)·틀림(✗)이 표시됩니다.');
@@ -651,7 +670,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       var fb=el('button','btn'+(S.fix[n.id]?' active':''),'틀린 빈칸 정답');
       fb.type='button'; fb.setAttribute('data-nact','fix'); act.appendChild(fb);
     }
-    if(noteDone(n)){
+    if(g&&g.__done){
       var xb=el('button','btn','다시 풀기'); xb.type='button'; xb.setAttribute('data-nact','reset');
       act.appendChild(xb);
     }
@@ -790,7 +809,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     rb.type='button'; rb.setAttribute('data-qact','reveal');
     if(S.revealed[q.id]&&Object.keys(S.revealed[q.id]).length) rb.classList.add('active');
     act.appendChild(rb);
-    if(qDone(q)){
+    if(S.graded[q.id]&&S.graded[q.id].__done){
       var xb=el('button','btn','다시 풀기'); xb.type='button'; xb.setAttribute('data-qact','reset');
       act.appendChild(xb);
     }
@@ -891,9 +910,9 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     if(S.summaryFor===key) return;
     var done=0,total=0;
     if(S.tab==='note'){
-      var ns=visibleNotes(); total=ns.length; done=ns.filter(noteDone).length;
+      var ns=visibleNotes(); total=ns.length; done=ns.filter(noteDoneIn).length;
     }else{
-      var qs=visibleQuests(); total=qs.length; done=qs.filter(qDone).length;
+      var qs=visibleQuests(); total=qs.length; done=qs.filter(qDoneIn).length;
     }
     if(!total||done<total) return;
     S.summaryFor=key; save();
@@ -905,10 +924,10 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     card.appendChild(el('h2',null,(auto?'세트 완료! ':'')+name));
     var list,dones,known,wrongs;
     if(S.tab==='note'){
-      list=visibleNotes(); dones=list.filter(noteDone); known=list.filter(noteKnown); wrongs=list.filter(noteWrong);
+      list=visibleNotes(); dones=list.filter(noteDoneIn); known=list.filter(noteKnown); wrongs=list.filter(noteWrong);
       card.appendChild(el('p','sdesc','개념 '+list.length+'개 · 빈칸 '+list.reduce(function(a,n){return a+n.answers.length;},0)+'개'));
     }else{
-      list=visibleQuests(); dones=list.filter(qDone); known=list.filter(qKnown); wrongs=list.filter(qWrong);
+      list=visibleQuests(); dones=list.filter(qDoneIn); known=list.filter(qKnown); wrongs=list.filter(qWrong);
       card.appendChild(el('p','sdesc','문항 '+list.length+'개 · 모두 채점하면 결과가 자동으로 뜹니다.'));
     }
     var acc=dones.length?Math.round(known.length/dones.length*100):0;
@@ -944,7 +963,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     if(S.tab==='note'){
       ids=visibleNotes().filter(noteWrong).map(function(n){ return n.id; });
       ids.forEach(function(id){ delete S.graded[id]; delete S.inputs[id]; delete S.revealed[id]; delete S.fix[id]; });
-      S.noteWeak=true; S.noteUnit=S.noteUnit; S.summaryFor=null;
+      S.noteRetry=ids; S.summaryFor=null;
     }else{
       ids=visibleQuests().filter(qWrong).map(function(q){ return q.id; });
       ids.forEach(function(id){ delete S.graded[id]; delete S.inputs[id]; delete S.revealed[id]; });
@@ -1033,7 +1052,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     var u=null;
     for(var i=0;i<UNITS.length;i++) if(UNITS[i].key===key) u=UNITS[i];
     if(!u) return;
-    S.tab='note'; S.notePart=u.part; S.noteUnit=u.no; S.noteWeak=!!weak; S.summaryFor=null;
+    S.tab='note'; S.notePart=u.part; S.noteUnit=u.no; S.noteWeak=!!weak; S.noteRetry=[]; S.summaryFor=null;
     save(); renderHeader(); buildFilters(); renderList(); window.scrollTo({top:0,behavior:'smooth'});
   }
   function goQuizRetry(key){
@@ -1082,11 +1101,11 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       renderHeader(); buildFilters(); renderList(); return;
     }
     if(b&&b.getAttribute('data-part')){
-      S.notePart=b.getAttribute('data-part'); S.noteUnit=1; S.noteWeak=false; S.summaryFor=null;
+      S.notePart=b.getAttribute('data-part'); S.noteUnit=1; S.noteWeak=false; S.noteRetry=[]; S.summaryFor=null;
       save(); renderHeader(); buildFilters(); renderList(); return;
     }
     if(b&&b.getAttribute('data-nunit')){
-      S.noteUnit=parseInt(b.getAttribute('data-nunit'),10); S.noteWeak=false; S.summaryFor=null;
+      S.noteUnit=parseInt(b.getAttribute('data-nunit'),10); S.noteWeak=false; S.noteRetry=[]; S.summaryFor=null;
       save(); renderHeader(); buildFilters(); renderList(); return;
     }
     if(b&&b.getAttribute('data-notequiz')){
@@ -1094,7 +1113,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       S.retry=[]; S.summaryFor=null; save(); renderHeader(); buildFilters(); renderList(); return;
     }
     if(b&&b.getAttribute('data-noteweak')){
-      S.noteWeak=!S.noteWeak; S.summaryFor=null; save(); renderHeader(); buildFilters(); renderList(); return;
+      S.noteWeak=!S.noteWeak; S.noteRetry=[]; S.summaryFor=null; save(); renderHeader(); buildFilters(); renderList(); return;
     }
     if(b&&b.getAttribute('data-mode')){
       var which=b.getAttribute('data-mode');
@@ -1123,6 +1142,9 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     }
     if(b&&b.getAttribute('data-quizweak')){
       S.quizWeak=!S.quizWeak; S.summaryFor=null; save(); buildFilters(); renderList(); return;
+    }
+    if(b&&b.getAttribute('data-noteretryclear')){
+      S.noteRetry=[]; S.summaryFor=null; save(); renderHeader(); buildFilters(); renderList(); return;
     }
     if(b&&b.getAttribute('data-retryclear')){
       S.retry=[]; S.summaryFor=null; save(); buildFilters(); renderList(); return;
