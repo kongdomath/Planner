@@ -250,8 +250,16 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
   function ansOf(q,k){ return q.answers[q.map[k]]; }
   function totalBlanks(q){ return (q.map||[]).length + (q.lead||[]).length; }
   function gradedCount(q,g){ var n=0; if(!g) return 0; for(var k in g){ if(k!=='__done' && g[k]==='ok') n++; } return n; }
-  function isPerfect(q){ var g=S.graded[q.id]; return !!(g&&g.__done) && gradedCount(q,g)===totalBlanks(q); }
-  function allDone(q){ var g=S.graded[q.id]; return !!(g&&g.__done); }
+  function isPerfect(q){
+    var g=S.graded[q.id];
+    if(g&&g.__done) return gradedCount(q,g)===totalBlanks(q);
+    return S.mode==='cover' && S.status[q.id]==='O';
+  }
+  function allDone(q){
+    var g=S.graded[q.id];
+    if(g&&g.__done) return true;
+    return S.mode==='cover' && !!S.status[q.id];
+  }
 
   var TOPICS = (function(){
     var seen={}, out=[];
@@ -499,7 +507,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     }
     save();
     refreshCard(art,q);
-    renderHeaderStats();
+    renderHeaderStats(); renderChips();
     maybeSummary();
   }
 
@@ -667,8 +675,12 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       var i=el('i'); i.style.width=(r.acc==null?0:r.acc)+'%';
       l2.appendChild(i); wrap.appendChild(l2);
       var l3=el('div','line3');
-      l3.appendChild(el('span',null,'오답 '+r.wrong));
-      l3.appendChild(el('span',null,r.acc==null?'아직 안 풂':'정답률 '+r.acc+'%'));
+      if(r.done>0){
+        l3.appendChild(el('span',null,'오답 '+r.wrong));
+        l3.appendChild(el('span',null,'정답률 '+r.acc+'%'));
+      }else{
+        l3.appendChild(el('span',null,'아직 안 풂'));
+      }
       l3.appendChild(el('span',null,'채점 '+r.done+'/'+r.total));
       wrap.appendChild(l3);
       card.appendChild(wrap);
@@ -770,7 +782,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       save();
       art.querySelectorAll('.rate button').forEach(function(x){ x.classList.toggle('on',S.status[q.id]===x.dataset.rate); });
       var dot=art.querySelector('.dot'); dot.className='dot '+(S.status[q.id]||''); dot.textContent=S.status[q.id]||'';
-      renderHeaderStats(); renderChips(); return;
+      renderHeaderStats(); renderChips(); maybeSummary(); return;
     }
     if(b.dataset.act==='grade'){ grade(art,q); return; }
     if(b.dataset.act==='reveal'){
