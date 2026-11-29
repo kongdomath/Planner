@@ -18,43 +18,51 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   font-size:15px;line-height:1.7;-webkit-text-size-adjust:100%}
 body{padding-bottom:60px}
 
-/* ---------- top ---------- */
-.stickyhead{position:sticky;top:0;z-index:30;box-shadow:0 1px 6px rgba(0,0,0,.06)}
-.top{background:linear-gradient(180deg,#1b6b4a,#175a3f);
-  color:#fff;padding:10px 14px 8px;padding-top:calc(10px + env(safe-area-inset-top))}
+.stickyhead{position:sticky;top:0;z-index:30;box-shadow:0 1px 8px rgba(0,0,0,.07)}
+.top{background:linear-gradient(180deg,#1b6b4a,#175a3f);color:#fff;
+  padding:9px 14px 8px;padding-top:calc(9px + env(safe-area-inset-top))}
 .top h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.2px}
 .top .sub{margin:2px 0 0;font-size:11.5px;opacity:.82}
-.bar{height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}
-.bar > i{display:block;height:100%;background:#8fe3b6;border-radius:3px;transition:width .3s}
+.bar{height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:7px;overflow:hidden}
+.bar > i{display:block;height:100%;background:#8fe3b6;border-radius:3px;transition:width .35s ease}
 .statline{display:flex;justify-content:space-between;font-size:11.5px;margin-top:4px;opacity:.9}
 
-/* ---------- filters ---------- */
-.filters{background:rgba(244,242,236,.98);
-  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 10px 6px;
-  margin-top:0}
-.qrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.filters{background:rgba(244,242,236,.98);border-bottom:1px solid var(--line);padding:7px 10px 6px}
+.dimrow{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.seg{display:flex;background:#e8e5da;border-radius:9px;padding:2px}
+.seg button{border:0;background:none;font-size:12.5px;font-weight:700;color:#6a716c;
+  padding:4px 12px;border-radius:7px;font-family:inherit}
+.seg button.on{background:#fff;color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.mini{margin-left:auto;border:1px solid var(--line);background:#fff;color:#41504a;
+  border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;font-family:inherit}
+.mini+.mini{margin-left:6px}
+.qrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}
 .qrow::-webkit-scrollbar{display:none}
 .qbtn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);
-  border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
+  border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;white-space:nowrap;font-family:inherit}
 .qbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.qbtn small{font-weight:500;opacity:.8;margin-left:3px;font-size:10.5px}
-.trow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.qbtn small{font-weight:500;opacity:.85;margin-left:3px;font-size:10.5px}
+.trow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
 .trow::-webkit-scrollbar{display:none}
 .tg{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);
-  border-radius:8px;padding:5px 9px;font-size:12px;font-weight:600}
+  border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;font-family:inherit}
 .tg.on{background:var(--accent-soft);border-color:#b6d8c6;color:var(--accent)}
 .tg.mode.on{background:#fff3d6;border-color:#e6c975;color:#8a6100}
+.retrybar{margin-top:6px;background:#fff3d6;border:1px solid #e6c975;color:#8a6100;
+  border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.retrybar button{margin-left:auto;border:0;background:#8a6100;color:#fff;border-radius:7px;
+  padding:4px 9px;font-size:11.5px;font-weight:700;font-family:inherit}
 
-/* ---------- cards ---------- */
 main{padding:12px 12px 30px;max-width:720px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
   padding:13px 14px 11px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
-.chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.chead{display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .tag{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);
   border-radius:6px;padding:2px 7px;letter-spacing:.2px}
 .tag.bad{color:#a33;background:#fbe9e7}
-.dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:800;color:#fff;background:#c9c9c9}
+.ttag{font-size:11px;font-weight:600;color:#6b7a70;background:#efeee6;border-radius:6px;padding:2px 6px}
+.dot{margin-left:auto;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:11px;font-weight:800;color:#fff;background:#d4d4d0}
 .dot.O{background:var(--ok)} .dot.T{background:var(--warn)} .dot.X{background:var(--bad)}
 .qtext{font-size:14.5px;font-weight:700;letter-spacing:-.2px;margin:2px 0 9px;line-height:1.6}
 .body p, .body li, .body .num{margin:0 0 7px;font-size:14.5px;line-height:1.75;letter-spacing:-.1px}
@@ -69,15 +77,13 @@ main{padding:12px 12px 30px;max-width:720px;margin:0 auto}
 table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.55;min-width:420px}
 th,td{border:1px solid var(--line);padding:6px 7px;vertical-align:top;text-align:left}
 th{background:#f1efe7;font-size:12px;font-weight:700;white-space:nowrap}
-td:first-child{white-space:normal}
 .math{background:#f6f4ec;border:1px dashed #d8d2c0;border-radius:8px;padding:8px 10px;
   font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.6;margin:4px 0 9px;white-space:pre}
 
-/* ---------- blanks ---------- */
 .blank{display:inline-block;vertical-align:baseline;margin:0 1px}
 .blank input{font-size:16px;font-family:inherit;line-height:1.25;padding:2px 5px;
   border:none;border-bottom:2px solid #b9c7bd;background:#f8fbf9;border-radius:4px 4px 0 0;
-  color:#123;min-width:2.6em;text-align:center;outline:none}
+  color:#123;min-width:2.6em;text-align:center;outline:none;transition:border-color .18s,background .18s}
 .blank input:focus{border-bottom-color:var(--accent);background:#eef7f1}
 .blank.ok input{border-bottom-color:var(--ok);background:#eaf7ef}
 .blank.bad input{border-bottom-color:var(--bad);background:#fdeeec}
@@ -85,11 +91,13 @@ td:first-child{white-space:normal}
 .mark.ok{color:var(--ok)} .mark.bad{color:var(--bad)}
 .chip{display:inline-block;min-width:3.2em;padding:1px 8px;margin:0 1px;border-radius:6px;
   background:#e8efe9;border:1px solid #cfdcd3;color:#456;font-size:13.5px;font-weight:700;
-  text-align:center;cursor:pointer}
-.chip.open{background:#fff3d6;border-color:#e6c975;color:#8a6100;font-weight:700}
-.chip.blankcell{color:#9aa}
+  text-align:center;cursor:pointer;font-family:inherit;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease}
+.chip:active{transform:scale(.94)}
+.chip.open{background:#fff3d6;border-color:#e6c975;color:#8a6100}
+.chiplabel{display:inline-block;min-width:3.2em;padding:1px 8px;margin:0 1px;border-radius:6px;
+  background:#eceee9;border:1px solid #e0e4dd;color:#87908a;font-size:13.5px;font-weight:700;text-align:center}
 
-/* ---------- lead inputs ---------- */
 .lead{margin:8px 0 2px;padding:8px 10px;background:#f7f9f7;border:1px solid #e3ece6;border-radius:9px}
 .lead .row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .lead .row:last-child{margin-bottom:0}
@@ -99,187 +107,251 @@ td:first-child{white-space:normal}
 .lead input:focus{border-color:var(--accent)}
 .lead .row.ok input{border-color:var(--ok);background:#eef9f2}
 .lead .row.bad input{border-color:var(--bad);background:#fdeeec}
-.lead .good{font-size:12px;color:var(--ok);font-weight:700}
 
-/* ---------- actions ---------- */
 .actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:#fff;color:#41504a;border-radius:9px;
-  padding:7px 11px;font-size:12.5px;font-weight:700}
+  padding:7px 11px;font-size:12.5px;font-weight:700;font-family:inherit}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.active{background:var(--accent-soft);border-color:#b6d8c6;color:var(--accent)}
 .rate{display:flex;gap:6px;margin-top:8px}
 .rate button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;
-  padding:8px 4px;font-size:12.5px;font-weight:800;color:#566}
+  padding:8px 4px;font-size:12.5px;font-weight:800;color:#566;font-family:inherit;
+  transition:background .18s,color .18s,border-color .18s}
 .rate button.on{color:#fff}
 .rate button[data-v="O"].on{background:var(--ok);border-color:var(--ok)}
 .rate button[data-v="T"].on{background:var(--warn);border-color:var(--warn)}
 .rate button[data-v="X"].on{background:var(--bad);border-color:var(--bad)}
-.meta{margin-top:8px;font-size:12.5px;line-height:1.6}
+.meta{margin-top:8px;font-size:12.5px;line-height:1.65}
 .meta .badge{display:inline-block;font-weight:800;border-radius:5px;padding:1px 6px;font-size:11.5px;margin-right:5px}
-.meta .badge.sub{background:#eceae2;color:#5a615c}
 .meta .badge.ans{background:#e6f0ea;color:#1b6b4a}
 .meta .badge.wrong{background:#fbe9e7;color:#a33}
 .res{margin-top:8px;font-size:12.5px;font-weight:700}
 .res.perfect{color:var(--ok)} .res.miss{color:var(--bad)}
 .corrects{margin-top:4px;font-size:12.5px;color:#41504a;line-height:1.65}
-.corrects b{color:var(--accent);font-weight:800}
-.hidden{display:none}
-.empty{text-align:center;color:var(--sub);font-size:13.5px;padding:40px 16px}
+.hidden{display:none!important}
+.empty{text-align:center;color:var(--sub);font-size:13.5px;padding:40px 16px;white-space:pre-line}
 .foot{max-width:720px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-size:11.5px;line-height:1.7}
-.foot button{background:none;border:none;color:#9a7;font-size:11.5px;text-decoration:underline;padding:0}
+.foot button{background:none;border:none;color:#9a7;font-size:11.5px;text-decoration:underline;padding:0;font-family:inherit}
+
+/* sheets */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(20,26,22,.45);display:flex;
+  align-items:flex-end;justify-content:center;padding:0;animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheetcard{width:100%;max-width:560px;background:var(--card);border-radius:18px 18px 0 0;
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;
+  animation:up .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(30px)}to{transform:translateY(0)}}
+.sheetcard h2{margin:0 0 4px;font-size:16px;font-weight:800}
+.sheetcard .sdesc{margin:0 0 12px;font-size:12px;color:var(--sub)}
+.bigscore{display:flex;align-items:baseline;gap:6px;margin:6px 0 10px}
+.bigscore b{font-size:34px;font-weight:800;color:var(--accent)}
+.bigscore span{font-size:14px;color:var(--sub);font-weight:700}
+.srow{display:flex;gap:8px;margin-bottom:12px}
+.sbox{flex:1;background:#f3f1e8;border-radius:10px;padding:8px 10px}
+.sbox .k{font-size:11px;color:var(--sub);font-weight:700}
+.sbox .v{font-size:18px;font-weight:800}
+.sbox.ok .v{color:var(--ok)} .sbox.bad .v{color:var(--bad)}
+.wlist{margin:0 0 12px;padding:0;list-style:none}
+.wlist li{font-size:12.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:center}
+.wlist li:last-child{border-bottom:0}
+.wtag{font-size:10.5px;font-weight:800;color:#a33;background:#fbe9e7;border-radius:5px;padding:1px 6px}
+.wbtn{display:block;width:100%;border:1px solid var(--line);background:#fff;color:#41504a;
+  border-radius:11px;padding:12px;font-size:14px;font-weight:800;font-family:inherit;margin-top:8px}
+.wbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tstat{padding:9px 2px;border-bottom:1px dashed var(--line)}
+.tstat:last-child{border-bottom:0}
+.tstat .line1{display:flex;align-items:baseline;gap:6px;font-size:13.5px;font-weight:800}
+.tstat .line1 .cnt{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--sub)}
+.tstat .line2{height:7px;background:#eceae2;border-radius:4px;margin-top:5px;overflow:hidden}
+.tstat .line2 i{display:block;height:100%;border-radius:4px;background:var(--ok);transition:width .35s ease}
+.tstat.low .line2 i{background:var(--warn)}
+.tstat.zero .line2 i{background:var(--bad)}
+.tstat .line3{font-size:11.5px;color:var(--sub);margin-top:3px;display:flex;gap:8px}
 </style>
 </head>
 <body>
 
 <div class="stickyhead">
-<div class="top">
-  <h1>교수학습이론 빈칸 암기</h1>
-  <p class="sub">2027대비 · 김민아 수교론 온라인 Quiz 1~11</p>
-  <div class="bar"><i id="bar"></i></div>
-  <div class="statline"><span id="statL">숙달 0/0</span><span id="statR">0%</span></div>
-</div>
-
-<div class="filters">
-  <div class="qrow" id="quizRow"></div>
-  <div class="trow">
-    <button class="tg mode" id="modeBtn">모드: 직접 입력</button>
-    <button class="tg" id="randBtn">랜덤 순서</button>
-    <button class="tg" id="wrongBtn">PDF에서 틀린 문제</button>
-    <button class="tg" id="weakBtn">모름·헷갈림</button>
+  <div class="top">
+    <h1>교수학습이론 빈칸 암기</h1>
+    <p class="sub" id="setName">2027대비 · 김민아 수교론 온라인 Quiz 1~11</p>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="statline"><span id="statL">숙달 0/0</span><span id="statR">0%</span></div>
   </div>
-</div>
+  <div class="filters">
+    <div class="dimrow">
+      <div class="seg">
+        <button type="button" data-dim="quiz" id="dimQuiz">회차</button>
+        <button type="button" data-dim="topic" id="dimTopic">단원</button>
+      </div>
+      <button class="mini" type="button" id="statsBtn">단원별 통계</button>
+      <button class="mini" type="button" id="summaryBtn">결과</button>
+    </div>
+    <div class="qrow" id="chipRow"></div>
+    <div class="trow">
+      <button class="tg mode" id="modeBtn">모드: 직접 입력</button>
+      <button class="tg" id="randBtn">랜덤 순서</button>
+      <button class="tg" id="wrongBtn">PDF에서 틀린 문제</button>
+      <button class="tg" id="weakBtn">모름·헷갈림</button>
+    </div>
+    <div class="retrybar hidden" id="retryBar"><span id="retryTxt"></span><button type="button" id="retryClear">전체로</button></div>
+  </div>
 </div>
 
 <main id="list"></main>
 <div class="foot">
-  <p>원본: 2027대비 1–3월 교수학습이론 온라인 Quiz 1~11 채점 결과지. 학습 상태는 이 기기 브라우저에만 저장됩니다.</p>
+  <p>원본: 2027대비 1–3월 교수학습이론 온라인 Quiz 1~11 채점 결과지. 학습 상태와 입력한 답은 이 기기 브라우저에만 저장됩니다.</p>
   <p><button id="resetBtn">학습 기록 초기화</button></p>
 </div>
+
+<div class="sheet hidden" id="summarySheet"><div class="sheetcard" id="summaryCard"></div></div>
+<div class="sheet hidden" id="statsSheet"><div class="sheetcard" id="statsCard"></div></div>
 
 <script>
 window.__errors=[];
 window.addEventListener('error',function(e){window.__errors.push(String(e.message||e));});
 window.addEventListener('unhandledrejection',function(e){window.__errors.push(String(e.reason));});
 </script>
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 (function(){
   "use strict";
   var LABELS = ['㉠','㉡','㉢','㉣','㉤','㉥','㉦','㉧'];
-  var STORE = 'sugyo.quiz.v1';
-  var S = null;
+  var STORE = 'sugyo.quiz.v2';
 
   function defState(){
     return {status:{}, inputs:{}, graded:{}, revealed:{}, subOpen:{},
-            mode:'fill', quiz:'all', rand:false, wrongOnly:false, weakOnly:false, rnd:{}};
+            mode:'fill', dim:'quiz', quiz:'all', topic:'all',
+            rand:false, wrongOnly:false, weakOnly:false, rnd:{}, retry:[], summaryFor:null};
   }
   function load(){
     try{
-      var raw = localStorage.getItem(STORE);
-      var s = raw ? JSON.parse(raw) : null;
-      if(!s || typeof s!=='object') s = defState();
-      var d = defState();
+      var raw=localStorage.getItem(STORE), s=raw?JSON.parse(raw):null;
+      if(!s||typeof s!=='object') s=defState();
+      var d=defState();
       for(var k in d) if(!(k in s)) s[k]=d[k];
       return s;
     }catch(e){ return defState(); }
   }
-  function save(){
-    try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){}
-  }
+  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
 
+  var S=load();
+  var QUIZ_DATA = window.QUIZ_DATA || [];
+
+  /* ---------------- helpers ---------------- */
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function byId(id){ for(var i=0;i<QUIZ_DATA.length;i++) if(QUIZ_DATA[i].id===id) return QUIZ_DATA[i]; return null; }
   function norm(s){
     return String(s==null?'':s)
       .replace(/^\s*[가-하]\)\s*:?\s*/,'')
       .replace(/[\s\u00a0\(\)\[\]\{\}\-\–\—\.\,\:\;\"\'\`\?\!·‘’“”~_]/g,'')
       .toLowerCase();
   }
-  function ansOf(q, k){ return q.answers[q.map[k]]; }
+  function ansOf(q,k){ return q.answers[q.map[k]]; }
+  function totalBlanks(q){ return (q.map||[]).length + (q.lead||[]).length; }
+  function gradedCount(q,g){ var n=0; if(!g) return 0; for(var k in g){ if(k!=='__done' && g[k]==='ok') n++; } return n; }
+  function isPerfect(q){ var g=S.graded[q.id]; return !!(g&&g.__done) && gradedCount(q,g)===totalBlanks(q); }
+  function allDone(q){ var g=S.graded[q.id]; return !!(g&&g.__done); }
 
-  function el(tag, cls, txt){
-    var e=document.createElement(tag);
-    if(cls) e.className=cls;
-    if(txt!=null) e.textContent=txt;
-    return e;
+  var TOPICS = (function(){
+    var seen={}, out=[];
+    QUIZ_DATA.forEach(function(q){ (q.topics||[]).forEach(function(t){ if(!seen[t]){ seen[t]=1; out.push(t); } }); });
+    return out;
+  })();
+
+  /* ---------------- current set ---------------- */
+  function visible(){
+    var list=QUIZ_DATA.slice();
+    if(S.retry && S.retry.length){
+      var set={}; S.retry.forEach(function(id){ set[id]=1; });
+      list=list.filter(function(q){ return set[q.id]; });
+    }else{
+      if(S.dim==='topic'){
+        if(S.topic!=='all') list=list.filter(function(q){ return (q.topics||[]).indexOf(S.topic)>=0; });
+      }else{
+        if(S.quiz!=='all') list=list.filter(function(q){ return String(q.quiz)===String(S.quiz); });
+      }
+    }
+    if(S.wrongOnly) list=list.filter(function(q){ return q.wrong; });
+    if(S.weakOnly) list=list.filter(function(q){ var s=S.status[q.id]; return s==='X'||s==='T'; });
+    if(S.rand){
+      list.forEach(function(q){ if(S.rnd[q.id]==null) S.rnd[q.id]=Math.random(); });
+      list.sort(function(a,b){ return S.rnd[a.id]-S.rnd[b.id]; });
+    }
+    return list;
+  }
+  function setName(){
+    if(S.retry && S.retry.length) return '다시 풀기 · '+S.retry.length+'문항';
+    if(S.dim==='topic') return S.topic==='all' ? '전체 단원' : S.topic;
+    return S.quiz==='all' ? '전체 회차 (Quiz 1~11)' : 'Quiz '+S.quiz;
+  }
+  function setKey(){
+    return (S.retry&&S.retry.length?'retry:'+S.retry.length:S.dim+':'+(S.dim==='topic'?S.topic:S.quiz))
+      + (S.wrongOnly?'|w':'' ) + (S.weakOnly?'|k':'');
   }
 
-  /* ---------- blanks ---------- */
-  function fillInput(q, k){
-    var ans = ansOf(q,k) || '';
-    var inp = el('input');
+  /* ---------------- rendering: text ---------------- */
+  function fillInput(q,k){
+    var ans=ansOf(q,k)||'';
+    var inp=el('input');
     inp.type='text';
-    inp.setAttribute('inputmode','text');
     inp.setAttribute('autocomplete','off');
     inp.setAttribute('autocapitalize','off');
     inp.setAttribute('spellcheck','false');
     inp.dataset.q=q.id; inp.dataset.k=k;
-    inp.style.width = (Math.max(2.8, Math.min(11, ans.length*0.95+0.8))).toFixed(2) + 'em';
-    var cur = (S.inputs[q.id]||{})[k];
+    inp.style.width=(Math.max(2.8,Math.min(11,ans.length*0.95+0.8))).toFixed(2)+'em';
+    var cur=(S.inputs[q.id]||{})[k];
     if(cur!=null) inp.value=cur;
     return inp;
   }
-
-  function blankNode(q, k, seen){
-    var wrap = el('span','blank');
-    if(S.mode==='fill' && seen && seen[k]){
-      var stat = el('span','chip open');
-      stat.textContent = LABELS[k]||'('+(k+1)+')';
-      stat.style.opacity='.75';
-      wrap.appendChild(stat);
-      return wrap;
-    }
-    if(seen) seen[k]=true;
+  function blankNode(q,k,seen){
+    var wrap=el('span','blank');
     if(S.mode==='cover'){
-      var b = el('button','chip');
-      b.type='button';
-      b.dataset.q=q.id; b.dataset.k=k;
-      var open = (S.revealed[q.id]||{})[k];
+      var b=el('button','chip'); b.type='button'; b.dataset.q=q.id; b.dataset.k=k;
+      var open=(S.revealed[q.id]||{})[k];
       b.textContent = open ? (ansOf(q,k)||'') : (LABELS[k]||'('+(k+1)+')');
       if(open) b.classList.add('open');
       wrap.appendChild(b);
-    }else{
-      wrap.appendChild(fillInput(q,k));
-      var mk = el('span','mark'); mk.dataset.mark=k;
-      wrap.appendChild(mk);
-      if((S.graded[q.id])) applyMark(q,k,wrap);
+      return wrap;
     }
+    if(seen && seen[k]){
+      var st=el('span','chiplabel', LABELS[k]||'('+(k+1)+')');
+      wrap.appendChild(st); return wrap;
+    }
+    if(seen) seen[k]=true;
+    wrap.appendChild(fillInput(q,k));
+    var mk=el('span','mark'); wrap.appendChild(mk);
+    applyMark(q,k,wrap);
     return wrap;
   }
-
   function applyMark(q,k,wrap){
-    var st = (S.graded[q.id]||{})[k];
-    if(!st) return;
+    var g=S.graded[q.id]; var st=g&&g[k];
     wrap.classList.remove('ok','bad');
+    var mk=wrap.querySelector('.mark');
+    if(!st){ if(mk) mk.textContent=''; return; }
     wrap.classList.add(st==='ok'?'ok':'bad');
-    var mk = wrap.querySelector('.mark');
     if(mk) mk.textContent = st==='ok'?'✓':'✗';
   }
-
-  function renderRich(parent, text, q, seen){
-    var parts = String(text||'').split(/\[\[(\d+)\]\]/);
+  function renderRich(parent,text,q,seen){
+    var parts=String(text||'').split(/\[\[(\d+)\]\]/);
     for(var i=0;i<parts.length;i++){
       if(i%2===0){ if(parts[i]) parent.appendChild(document.createTextNode(parts[i])); }
-      else parent.appendChild(blankNode(q, parseInt(parts[i],10), seen));
+      else parent.appendChild(blankNode(q,parseInt(parts[i],10),seen));
     }
   }
-
-  /* ---------- blocks ---------- */
-  function renderBlock(q, b, seen){
+  function renderBlock(q,b,seen){
     var t=b.t;
-    if(t==='li'){
-      var ul = el('ul','bul'); var li=el('li'); renderRich(li,b.v,q,seen); ul.appendChild(li); return ul;
-    }
+    if(t==='li'){ var ul=el('ul','bul'), li=el('li'); renderRich(li,b.v,q,seen); ul.appendChild(li); return ul; }
     if(t==='num'){ var d=el('div','num'); renderRich(d,b.v,q,seen); return d; }
-    if(t==='lab'){ var l=el('div','lab',b.v); return l; }
+    if(t==='lab') return el('div','lab',b.v);
     if(t==='sub'){ var s=el('div','sub'); renderRich(s,b.v,q,seen); return s; }
-    if(t==='math'){ return el('pre','math', b.v.replace(/\[\[(\d+)\]\]/g, function(_,n){ return LABELS[+n]||''; }).replace(/\|/g,'\n')); }
+    if(t==='math') return el('pre','math', String(b.v||'').replace(/\[\[(\d+)\]\]/g,function(_,n){return LABELS[+n]||'';}).replace(/\|/g,'\n'));
     if(t==='table'){
-      var wrap=el('div','tblwrap'); var tb=el('table');
+      var wrap=el('div','tblwrap'), tb=el('table');
       if(b.head){ var tr=el('tr'); b.head.forEach(function(h){ tr.appendChild(el('th',null,h)); }); tb.appendChild(tr); }
-      b.rows.forEach(function(row){
+      (b.rows||[]).forEach(function(row){
         var tr=el('tr');
-        row.forEach(function(c){
-          var td=el('td'); renderRich(td,c,q,seen); tr.appendChild(td);
-        });
+        row.forEach(function(c){ var td=el('td'); renderRich(td,c,q,seen); tr.appendChild(td); });
         tb.appendChild(tr);
       });
       wrap.appendChild(tb); return wrap;
@@ -287,13 +359,14 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     var p=el('p'); renderRich(p,b.v,q,seen); return p;
   }
 
-  /* ---------- card ---------- */
+  /* ---------------- card ---------------- */
   function card(q){
     var art=el('article','card'); art.dataset.id=q.id;
     var head=el('div','chead');
     var tag=el('span','tag','Quiz '+q.quiz+' · Q'+q.n);
     if(q.wrong) tag.classList.add('bad');
     head.appendChild(tag);
+    if(q.topics&&q.topics[0]) head.appendChild(el('span','ttag',q.topics[0]));
     var st=S.status[q.id];
     head.appendChild(el('span','dot'+(st?' '+st:''), st||''));
     art.appendChild(head);
@@ -305,30 +378,23 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     (q.blocks||[]).forEach(function(b){
       if(b.t==='li'){
         var last=body.lastElementChild;
-        if(last && last.classList && last.classList.contains('bul')){ 
-          var li=el('li'); renderRich(li,b.v,q,seen); last.appendChild(li);
-        }else body.appendChild(renderBlock(q,b,seen));
+        if(last&&last.classList&&last.classList.contains('bul')){ var li=el('li'); renderRich(li,b.v,q,seen); last.appendChild(li); }
+        else body.appendChild(renderBlock(q,b,seen));
       }else body.appendChild(renderBlock(q,b,seen));
     });
     if(body.childNodes.length) art.appendChild(body);
 
-    // lead bottom inputs
-    if(q.lead && q.lead.length){
+    if(q.lead&&q.lead.length){
       var lead=el('div','lead');
       q.lead.forEach(function(ai){
         var row=el('div','row'); row.dataset.ai=ai;
-        row.appendChild(el('span','lb', (q.lead.length===1 && q.answers.length===1) ? '답)' : ('가나다라마'[ai] + ')')));
+        row.appendChild(el('span','lb',(q.lead.length===1&&q.answers.length===1)?'답)':('가나다라마'[ai]+')')));
         var inp=el('input'); inp.type='text'; inp.dataset.q=q.id; inp.dataset.lead=ai;
         inp.setAttribute('autocomplete','off'); inp.setAttribute('spellcheck','false');
-        var cur=(S.inputs[q.id]||{})['L'+ai];
-        if(cur!=null) inp.value=cur;
-        inp.style.width='100%';
+        var cur=(S.inputs[q.id]||{})['L'+ai]; if(cur!=null) inp.value=cur;
         row.appendChild(inp);
-        var good=el('span','good'); good.dataset.good=ai; row.appendChild(good);
-        if(S.graded[q.id]){
-          var g=S.graded[q.id]['L'+ai];
-          if(g){ row.classList.add(g); }
-        }
+        var g=S.graded[q.id];
+        if(g&&g['L'+ai]) row.classList.add(g['L'+ai]);
         lead.appendChild(row);
       });
       art.appendChild(lead);
@@ -336,19 +402,20 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
 
     var act=el('div','actions');
     if(S.mode==='fill'){
-      var gb=el('button','btn primary'); gb.type='button'; gb.textContent='채점'; gb.dataset.act='grade';
+      var gb=el('button','btn primary'); gb.type='button'; gb.dataset.act='grade'; gb.textContent='채점';
       act.appendChild(gb);
     }
     var rb=el('button','btn'); rb.type='button'; rb.dataset.act='reveal';
-    rb.textContent = S.mode==='cover' ? '전체 가림' : '정답 보기';
     act.appendChild(rb);
     var sb=el('button','btn'); sb.type='button'; sb.dataset.act='sub'; sb.textContent='제출답안';
     act.appendChild(sb);
+    var xb=el('button','btn'); xb.type='button'; xb.dataset.act='reset'; xb.textContent='다시 풀기';
+    act.appendChild(xb);
     art.appendChild(act);
 
-    var res=el('div','res'); res.dataset.res='1'; art.appendChild(res);
-    var cor=el('div','corrects'); cor.dataset.cor='1'; art.appendChild(cor);
-
+    art.appendChild(el('div','res'));
+    art.lastChild.dataset.res='1';
+    art.appendChild(el('div','corrects')).dataset.cor='1';
     var meta=el('div','meta'); meta.dataset.meta='1'; art.appendChild(meta);
     buildMeta(meta,q);
 
@@ -366,7 +433,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
 
   function buildMeta(meta,q){
     meta.textContent='';
-    if(q.submitted && q.submitted.length){
+    if(q.submitted&&q.submitted.length){
       meta.appendChild(el('span','badge '+(q.wrong?'wrong':'ans'), q.wrong?'제출 · 오답':'제출 · 정답'));
       meta.appendChild(el('div',null,'제출답안: '+q.submitted.join(' / ')));
     }
@@ -374,99 +441,73 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
   }
 
   function refreshCard(art,q){
-    var graded = S.graded[q.id];
-    var res=art.querySelector('[data-res]');
-    var cor=art.querySelector('[data-cor]');
-    var meta=art.querySelector('[data-meta]');
+    var g=S.graded[q.id];
+    var res=art.querySelector('[data-res]'), cor=art.querySelector('[data-cor]'), meta=art.querySelector('[data-meta]');
     var rb=art.querySelector('[data-act="reveal"]');
-    if(rb) rb.textContent = (S.mode==='cover')
-      ? ((S.revealed[q.id] && Object.keys(S.revealed[q.id]).length) ? '다시 가리기' : '정답 펼치기')
-      : ((S.revealed[q.id] && Object.keys(S.revealed[q.id]).length) ? '정답 숨기기' : '정답 보기');
+    var revealed=(S.revealed[q.id]&&Object.keys(S.revealed[q.id]).length>0);
+    if(rb) rb.textContent = S.mode==='cover' ? (revealed?'전체 가리기':'전체 보기') : (revealed?'정답 숨기기':'정답 보기');
+    if(rb) rb.classList.toggle('active',!!revealed);
     var sb=art.querySelector('[data-act="sub"]');
-    if(sb) sb.classList.toggle('active', !!S.subOpen[q.id]);
-    meta.classList.toggle('hidden', !S.subOpen[q.id]);
-
-    if(S.mode==='fill' && graded && graded.__done){
-      var total=(q.map||[]).length + (q.lead||[]).length;
-      var ok=0;
-      for(var k=0;k<(q.map||[]).length;k++) if(graded[k]==='ok') ok++;
-      (q.lead||[]).forEach(function(ai){ if(graded['L'+ai]==='ok') ok++; });
-      res.textContent = ok+' / '+total+' 정답';
-      res.className = 'res ' + (ok===total?'perfect':'miss');
-      cor.textContent='';
-      if(ok<total){
-        cor.appendChild(document.createTextNode('정답: '));
-        var arr=[];
-        (q.map||[]).forEach(function(ai,k){ arr.push(LABELS[k]+' '+q.answers[ai]); });
-        (q.lead||[]).forEach(function(ai){ arr.push('가나다라마'[ai]+') '+q.answers[ai]); });
-        cor.appendChild(document.createTextNode(arr.join('   ')));
-      }
-    }else{
-      res.textContent='';
-      cor.textContent='';
+    if(sb) sb.classList.toggle('active',!!S.subOpen[q.id]);
+    meta.classList.toggle('hidden',!S.subOpen[q.id]);
+    var xb=art.querySelector('[data-act="reset"]');
+    if(xb) xb.classList.toggle('hidden', !(g&&g.__done));
+    res.textContent=''; cor.textContent='';
+    if(S.mode==='fill'&&g&&g.__done){
+      var tot=totalBlanks(q), ok=gradedCount(q,g);
+      res.textContent=ok+' / '+tot+' 정답';
+      res.className='res '+(ok===tot?'perfect':'miss');
+      if(ok<tot) cor.textContent='정답: '+answerLine(q);
+    }else if(S.mode==='fill'&&revealed){
+      cor.textContent='정답: '+answerLine(q);
     }
-    if(S.mode==='fill' && S.revealed[q.id] && Object.keys(S.revealed[q.id]).length && (!graded || !graded.__done)){
-      var arr2=[];
-      (q.map||[]).forEach(function(ai,k){ arr2.push(LABELS[k]+' '+q.answers[ai]); });
-      (q.lead||[]).forEach(function(ai){ arr2.push('가나다라마'[ai]+') '+q.answers[ai]); });
-      cor.textContent='정답: '+arr2.join('   ');
-    }
+    res.className=res.className||'res';
+  }
+  function answerLine(q){
+    var arr=[];
+    (q.map||[]).forEach(function(ai,k){ arr.push(LABELS[k]+' '+q.answers[ai]); });
+    (q.lead||[]).forEach(function(ai){ arr.push('가나다라마'[ai]+') '+q.answers[ai]); });
+    return arr.join('   ');
   }
 
-  /* ---------- grading ---------- */
+  /* ---------------- grading ---------------- */
   function grade(art,q){
     var g={};
-    var allNative = true;
     (q.map||[]).forEach(function(ai,k){
       var inp=art.querySelector('input[data-k="'+k+'"]');
       var v=inp?inp.value:'';
-      var ok = norm(v)!=='' && norm(v)===norm(q.answers[ai]);
-      g[k]= ok?'ok':'bad';
+      var ok=norm(v)!==''&&norm(v)===norm(q.answers[ai]);
+      g[k]=ok?'ok':'bad';
       var wrap=inp?inp.parentElement:null;
       if(wrap){ wrap.classList.remove('ok','bad'); wrap.classList.add(ok?'ok':'bad');
-        var mk=wrap.querySelector('.mark'); if(mk) mk.textContent= ok?'✓':'✗'; }
+        var mk=wrap.querySelector('.mark'); if(mk) mk.textContent=ok?'✓':'✗'; }
     });
     (q.lead||[]).forEach(function(ai){
       var inp=art.querySelector('input[data-lead="'+ai+'"]');
       var v=inp?inp.value:'';
-      var ok = norm(v)!=='' && norm(v)===norm(q.answers[ai]);
-      g['L'+ai]= ok?'ok':'bad';
+      var ok=norm(v)!==''&&norm(v)===norm(q.answers[ai]);
+      g['L'+ai]=ok?'ok':'bad';
       var row=inp?inp.parentElement:null;
       if(row){ row.classList.remove('ok','bad'); row.classList.add(ok?'ok':'bad'); }
     });
     g.__done=true;
     S.graded[q.id]=g;
+    if(!S.status[q.id]){
+      var ok2=gradedCount(q,g), tot=totalBlanks(q);
+      S.status[q.id]= ok2===tot?'O':(ok2===0?'X':'T');
+      var dot=art.querySelector('.dot'); dot.className='dot '+S.status[q.id]; dot.textContent=S.status[q.id];
+    }
     save();
     refreshCard(art,q);
-    // auto-suggest status
-    var total=(q.map||[]).length+(q.lead||[]).length, ok=0;
-    for(var k in g){ if(k!=='__done' && g[k]==='ok') ok++; }
-    if(!S.status[q.id]){ S.status[q.id]= ok===total?'O':(ok===0?'X':'T'); save(); }
-    var dot=art.querySelector('.dot');
-    dot.className='dot '+(S.status[q.id]||'');
-    dot.textContent=S.status[q.id]||'';
-    var tag=art.querySelector('.tag');
-    if(tag) tag.classList.toggle('bad', !!q.wrong);
-    renderStats();
+    renderHeaderStats();
+    maybeSummary();
   }
 
-  /* ---------- list ---------- */
-  function visible(){
-    var list = QUIZ_DATA.slice();
-    if(S.quiz!=='all') list=list.filter(function(q){ return String(q.quiz)===String(S.quiz); });
-    if(S.wrongOnly) list=list.filter(function(q){ return q.wrong; });
-    if(S.weakOnly) list=list.filter(function(q){ var s=S.status[q.id]; return s==='X'||s==='T'; });
-    if(S.rand){
-      list.forEach(function(q){ if(S.rnd[q.id]==null) S.rnd[q.id]=Math.random(); });
-      list.sort(function(a,b){ return S.rnd[a.id]-S.rnd[b.id]; });
-    }
-    return list;
-  }
-
+  /* ---------------- list ---------------- */
   function renderList(){
-    var list=visible();
-    var box=document.getElementById('list');
+    var list=visible(), box=document.getElementById('list');
     box.textContent='';
+    document.getElementById('setName').textContent = setName()+' · '+list.length+'문항';
     if(!list.length){
       box.appendChild(el('div','empty','조건에 맞는 문항이 없습니다.\n필터를 바꿔 보세요.'));
       return;
@@ -474,38 +515,191 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     var frag=document.createDocumentFragment();
     list.forEach(function(q){ frag.appendChild(card(q)); });
     box.appendChild(frag);
+    updateRetryBar();
   }
 
-  /* ---------- stats ---------- */
-  function renderStats(){
-    var total=QUIZ_DATA.length, done=0;
-    QUIZ_DATA.forEach(function(q){ if(S.status[q.id]==='O') done++; });
-    var pct= total? Math.round(done/total*100):0;
+  function updateRetryBar(){
+    var bar=document.getElementById('retryBar');
+    if(S.retry&&S.retry.length){
+      bar.classList.remove('hidden');
+      document.getElementById('retryTxt').textContent='틀린 문제 '+S.retry.length+'개 다시 푸는 중';
+    }else bar.classList.add('hidden');
+  }
+
+  /* ---------------- header stats + chips ---------------- */
+  function renderHeaderStats(){
+    var total=QUIZ_DATA.length, mastered=0;
+    QUIZ_DATA.forEach(function(q){ if(S.status[q.id]==='O') mastered++; });
+    var pct=total?Math.round(mastered/total*100):0;
     document.getElementById('bar').style.width=pct+'%';
-    document.getElementById('statL').textContent='숙달 '+done+'/'+total;
+    document.getElementById('statL').textContent='숙달 '+mastered+'/'+total;
     document.getElementById('statR').textContent=pct+'%';
-    // quiz row
-    var row=document.getElementById('quizRow');
-    row.textContent='';
-    var mk=function(label,qid,pctv,on){
-      var b=el('button','qbtn'+(on?' on':''));
-      b.type='button'; b.dataset.quiz=qid;
-      b.appendChild(document.createTextNode(label));
-      if(pctv!=null){ var sm=el('small',null,'· '+pctv+'%'); b.appendChild(sm); }
-      return b;
-    };
-    var all=QUIZ_DATA.filter(function(q){ return S.status[q.id]==='O'; }).length;
-    row.appendChild(mk('전체', 'all', Math.round(all/total*100), S.quiz==='all'));
-    for(var i=1;i<=11;i++){
-      var qs=QUIZ_DATA.filter(function(q){ return q.quiz===i; });
-      if(!qs.length) continue;
-      var o=qs.filter(function(q){ return S.status[q.id]==='O'; }).length;
-      row.appendChild(mk('Quiz '+i, String(i), Math.round(o/qs.length*100), String(S.quiz)===String(i)));
+  }
+  function renderChips(){
+    var row=document.getElementById('chipRow'); row.textContent='';
+    document.getElementById('dimQuiz').classList.toggle('on',S.dim==='quiz');
+    document.getElementById('dimTopic').classList.toggle('on',S.dim==='topic');
+    if(S.dim==='quiz'){
+      var all=QUIZ_DATA.filter(function(q){return S.status[q.id]==='O';}).length;
+      row.appendChild(chipBtn('전체','all',Math.round(all/QUIZ_DATA.length*100),S.quiz==='all'));
+      for(var i=1;i<=11;i++){
+        var qs=QUIZ_DATA.filter(function(q){return q.quiz===i;});
+        if(!qs.length) continue;
+        var o=qs.filter(function(q){return S.status[q.id]==='O';}).length;
+        row.appendChild(chipBtn('Quiz '+i,String(i),Math.round(o/qs.length*100),String(S.quiz)===String(i)));
+      }
+    }else{
+      var all2=QUIZ_DATA.filter(function(q){return S.status[q.id]==='O';}).length;
+      row.appendChild(chipBtn('전체','all',Math.round(all2/QUIZ_DATA.length*100),S.topic==='all'));
+      TOPICS.forEach(function(t){
+        var qs=QUIZ_DATA.filter(function(q){return (q.topics||[]).indexOf(t)>=0;});
+        var o=qs.filter(function(q){return S.status[q.id]==='O';}).length;
+        row.appendChild(chipBtn(t,t,Math.round(o/qs.length*100),S.topic===t));
+      });
     }
   }
+  function chipBtn(label,val,pct,on){
+    var b=el('button','qbtn'+(on?' on':'')); b.type='button';
+    b.dataset.filterValue=val;
+    b.appendChild(document.createTextNode(label));
+    if(pct!=null) b.appendChild(el('small',null,'· '+pct+'%'));
+    return b;
+  }
 
-  /* ---------- events ---------- */
-  document.addEventListener('input', function(e){
+  /* ---------------- summary ---------------- */
+  function setStats(){
+    var list=visible();
+    var done=list.filter(allDone), perfect=done.filter(isPerfect);
+    var wrongs=done.filter(function(q){ return !isPerfect(q); });
+    var acc=done.length?Math.round(perfect.length/done.length*100):0;
+    return {list:list, done:done, perfect:perfect, wrongs:wrongs, acc:acc};
+  }
+  function maybeSummary(){
+    var st=setStats();
+    if(!st.list.length) return;
+    if(st.done.length<st.list.length) return;
+    var key=setKey();
+    if(S.summaryFor===key) return;
+    S.summaryFor=key; save();
+    setTimeout(function(){ openSummary(true); },350);
+  }
+  function openSummary(auto){
+    var st=setStats();
+    var card=document.getElementById('summaryCard');
+    card.textContent='';
+    card.appendChild(el('h2',null, (auto?'세트 완료! ':'')+setName()));
+    card.appendChild(el('p','sdesc','채점한 '+st.done.length+'문항 기준 · 문항을 모두 채점하면 결과가 자동으로 뜹니다.'));
+    var big=el('div','bigscore');
+    big.appendChild(el('b',null,String(st.acc)));
+    big.appendChild(el('span',null,'% 정답률'));
+    card.appendChild(big);
+    var row=el('div','srow');
+    var b1=el('div','sbox ok'); b1.appendChild(el('div','k','맞힌 문항')); b1.appendChild(el('div','v',String(st.perfect.length))); row.appendChild(b1);
+    var b2=el('div','sbox bad'); b2.appendChild(el('div','k','틀린 문항')); b2.appendChild(el('div','v',String(st.wrongs.length))); row.appendChild(b2);
+    var b3=el('div','sbox'); b3.appendChild(el('div','k','아직 안 푼')); b3.appendChild(el('div','v',String(st.list.length-st.done.length))); row.appendChild(b3);
+    card.appendChild(row);
+
+    if(st.wrongs.length){
+      var ul=el('ul','wlist');
+      st.wrongs.forEach(function(q){
+        var li=el('li');
+        li.appendChild(el('span','wtag','Quiz '+q.quiz+' · Q'+q.n));
+        li.appendChild(document.createTextNode((q.topics&&q.topics[0]?q.topics[0]+' · ':'')+stripNum(q.q)));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      var rb=el('button','wbtn primary','틀린 문제 '+st.wrongs.length+'개만 바로 다시 풀기');
+      rb.type='button'; rb.id='retryWrongBtn';
+      card.appendChild(rb);
+    }else if(st.done.length===st.list.length){
+      card.appendChild(el('p','sdesc','이번 세트는 전부 맞혔습니다. 다음 단원으로 넘어가 보세요.'));
+    }
+    var cb=el('button','wbtn','닫기'); cb.type='button'; cb.id='closeSummaryBtn';
+    card.appendChild(cb);
+    document.getElementById('summarySheet').classList.remove('hidden');
+  }
+  function stripNum(s){ return String(s||'').replace(/^\d+\.\s*/,'').slice(0,60); }
+  function closeSummary(){
+    document.getElementById('summarySheet').classList.add('hidden');
+  }
+  function retryWrong(){
+    var st=setStats();
+    if(!st.wrongs.length) return;
+    st.wrongs.forEach(function(q){
+      delete S.graded[q.id]; delete S.inputs[q.id]; delete S.revealed[q.id];
+    });
+    S.retry=st.wrongs.map(function(q){ return q.id; });
+    S.summaryFor=null;
+    save(); closeSummary(); renderChips(); renderList();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  /* ---------------- stats sheet ---------------- */
+  function openStats(){
+    var card=document.getElementById('statsCard');
+    card.textContent='';
+    card.appendChild(el('h2',null,'단원별 오답 통계'));
+    card.appendChild(el('p','sdesc','채점한 문항 기준입니다. 막대가 짧을수록 그 단원을 더 틀렸습니다.'));
+
+    var rows=[];
+    TOPICS.forEach(function(t){
+      var qs=QUIZ_DATA.filter(function(q){ return (q.topics||[]).indexOf(t)>=0; });
+      var done=qs.filter(allDone);
+      var wrongs=done.filter(function(q){ return !isPerfect(q); });
+      var acc=done.length?Math.round((done.length-wrongs.length)/done.length*100):null;
+      rows.push({t:t,total:qs.length,done:done.length,wrong:wrongs.length,acc:acc});
+    });
+    rows.sort(function(a,b){
+      if(b.wrong!==a.wrong) return b.wrong-a.wrong;
+      var aa=a.acc==null?-1:a.acc, bb=b.acc==null?-1:b.acc;
+      return aa-bb;
+    });
+    if(!rows.some(function(r){return r.done>0;})){
+      card.appendChild(el('p','sdesc','아직 채점한 문항이 없습니다. 한 세트를 풀고 채점하면 단원별 통계가 쌓입니다.'));
+    }
+    rows.forEach(function(r){
+      var wrap=el('div','tstat'+(r.acc==null?'':(r.acc>=80?'':(r.acc>=50?' low':' zero'))));
+      var l1=el('div','line1');
+      l1.appendChild(document.createTextNode(r.t));
+      l1.appendChild(el('span','cnt',r.total+'문항'));
+      wrap.appendChild(l1);
+      var l2=el('div','line2');
+      var i=el('i'); i.style.width=(r.acc==null?0:r.acc)+'%';
+      l2.appendChild(i); wrap.appendChild(l2);
+      var l3=el('div','line3');
+      l3.appendChild(el('span',null,'오답 '+r.wrong));
+      l3.appendChild(el('span',null,r.acc==null?'아직 안 풂':'정답률 '+r.acc+'%'));
+      l3.appendChild(el('span',null,'채점 '+r.done+'/'+r.total));
+      wrap.appendChild(l3);
+      card.appendChild(wrap);
+    });
+    var cb=el('button','wbtn','닫기'); cb.type='button'; cb.id='closeStatsBtn';
+    card.appendChild(cb);
+    document.getElementById('statsSheet').classList.remove('hidden');
+  }
+
+  /* ---------------- reveal helpers ---------------- */
+  function revealAll(art,q,on){
+    var m={};
+    if(on) (q.map||[]).forEach(function(_,k){ m[k]=true; });
+    S.revealed[q.id]=m; save();
+    var chips=art.querySelectorAll('.chip[data-q="'+q.id+'"]');
+    for(var i=0;i<chips.length;i++){
+      var k=chips[i].dataset.k;
+      var open=!!m[k];
+      chips[i].textContent = open ? (ansOf(q,+k)||'') : (LABELS[+k]||'');
+      chips[i].classList.toggle('open',open);
+    }
+    var rb=art.querySelector('[data-act="reveal"]');
+    if(rb){
+      rb.textContent = S.mode==='cover' ? (on?'전체 가리기':'전체 보기') : (on?'정답 숨기기':'정답 보기');
+      rb.classList.toggle('active',on);
+    }
+    refreshCard(art,q);
+  }
+
+  /* ---------------- events ---------------- */
+  document.addEventListener('input',function(e){
     var t=e.target;
     if(t.tagName!=='INPUT') return;
     var qid=t.dataset.q; if(!qid) return;
@@ -513,7 +707,6 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     if(t.dataset.k!=null){
       var k=t.dataset.k;
       S.inputs[qid][k]=t.value;
-      // sync same-answer blanks
       var q=byId(qid); if(!q) return;
       var ans=q.answers[q.map[+k]];
       var art=t.closest('.card');
@@ -524,29 +717,46 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       var mk=wrap.querySelector('.mark'); if(mk) mk.textContent='';
     }else if(t.dataset.lead!=null){
       S.inputs[qid]['L'+t.dataset.lead]=t.value;
-      var row=t.parentElement; row.classList.remove('ok','bad');
+      t.parentElement.classList.remove('ok','bad');
     }
     save();
-  }, true);
+  },true);
 
-  document.addEventListener('click', function(e){
+  document.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
 
-    if(b.dataset.quiz!=null){ S.quiz=b.dataset.quiz; save(); renderStats(); renderList(); return; }
+    /* sheets */
+    if(b.id==='closeSummaryBtn'||e.target.id==='summarySheet'){ closeSummary(); return; }
+    if(b.id==='closeStatsBtn'||e.target.id==='statsSheet'){ document.getElementById('statsSheet').classList.add('hidden'); return; }
+    if(b.id==='retryWrongBtn'){ retryWrong(); return; }
+    if(b.id==='summaryBtn'){ openSummary(false); return; }
+    if(b.id==='statsBtn'){ openStats(); return; }
+
+    /* dimension */
+    if(b.dataset.dim){ S.dim=b.dataset.dim; S.retry=[]; S.summaryFor=null; save(); renderChips(); renderList(); return; }
+
+    /* filter chips */
+    if(b.dataset.filterValue!=null){
+      var v=b.dataset.filterValue;
+      if(S.dim==='quiz') S.quiz=v; else S.topic=v;
+      S.retry=[]; S.summaryFor=null; save(); renderChips(); renderList(); return;
+    }
+
     if(b.id==='modeBtn'){
       S.mode = S.mode==='fill'?'cover':'fill';
-      updateModeBtn(); save(); renderList(); window.scrollTo({top:0}); return;
+      updateModeBtn(); save(); renderList(); return;
     }
     if(b.id==='randBtn'){ S.rand=!S.rand; b.classList.toggle('on',S.rand); save(); renderList(); return; }
-    if(b.id==='wrongBtn'){ S.wrongOnly=!S.wrongOnly; b.classList.toggle('on',S.wrongOnly); save(); renderList(); return; }
-    if(b.id==='weakBtn'){ S.weakOnly=!S.weakOnly; b.classList.toggle('on',S.weakOnly); save(); renderList(); return; }
+    if(b.id==='wrongBtn'){ S.wrongOnly=!S.wrongOnly; b.classList.toggle('on',S.wrongOnly); S.summaryFor=null; save(); renderList(); return; }
+    if(b.id==='weakBtn'){ S.weakOnly=!S.weakOnly; b.classList.toggle('on',S.weakOnly); S.summaryFor=null; save(); renderList(); return; }
+    if(b.id==='retryClear'){ S.retry=[]; S.summaryFor=null; save(); renderList(); return; }
     if(b.id==='resetBtn'){
       if(confirm('학습 기록과 입력한 답을 모두 지울까요?')){
         localStorage.removeItem(STORE); S=defState(); updateModeBtn();
         document.getElementById('randBtn').classList.remove('on');
         document.getElementById('wrongBtn').classList.remove('on');
         document.getElementById('weakBtn').classList.remove('on');
-        renderStats(); renderList(); window.scrollTo({top:0});
+        renderHeaderStats(); renderChips(); renderList(); window.scrollTo({top:0});
       }
       return;
     }
@@ -558,66 +768,48 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       if(S.status[q.id]===b.dataset.rate) delete S.status[q.id];
       else S.status[q.id]=b.dataset.rate;
       save();
-      art.querySelectorAll('.rate button').forEach(function(x){ x.classList.toggle('on', S.status[q.id]===x.dataset.rate); });
+      art.querySelectorAll('.rate button').forEach(function(x){ x.classList.toggle('on',S.status[q.id]===x.dataset.rate); });
       var dot=art.querySelector('.dot'); dot.className='dot '+(S.status[q.id]||''); dot.textContent=S.status[q.id]||'';
-      renderStats(); return;
+      renderHeaderStats(); renderChips(); return;
     }
-
     if(b.dataset.act==='grade'){ grade(art,q); return; }
     if(b.dataset.act==='reveal'){
-      if(S.mode==='cover'){
-        var cur=S.revealed[q.id]||{};
-        if(Object.keys(cur).length) S.revealed[q.id]={};
-        else{ var m={}; (q.map||[]).forEach(function(_,k){ m[k]=true; }); S.revealed[q.id]=m; }
-        save(); renderList(); return;
-      }else{
-        var c2=S.revealed[q.id]||{};
-        if(Object.keys(c2).length) S.revealed[q.id]={};
-        else{ var m2={}; (q.map||[]).forEach(function(_,k){ m2[k]=true; }); S.revealed[q.id]=m2; }
-        save();
-        var rb=art.querySelector('[data-act="reveal"]');
-        rb.classList.toggle('active', !!Object.keys(S.revealed[q.id]).length);
-        rb.textContent = Object.keys(S.revealed[q.id]).length ? '정답 숨기기' : '정답 보기';
-        refreshCard(art,q);
-        return;
-      }
+      var on=!(S.revealed[q.id]&&Object.keys(S.revealed[q.id]).length);
+      revealAll(art,q,on);
+      return;
     }
-    if(b.dataset.act==='sub'){
-      S.subOpen[q.id]=!S.subOpen[q.id]; save(); refreshCard(art,q); return;
+    if(b.dataset.act==='sub'){ S.subOpen[q.id]=!S.subOpen[q.id]; save(); refreshCard(art,q); return; }
+    if(b.dataset.act==='reset'){
+      delete S.graded[q.id]; delete S.inputs[q.id]; delete S.revealed[q.id];
+      save(); renderList(); return;
     }
-    if(b.dataset.chip){ }
   });
 
-  // chip taps (cover mode)
-  document.addEventListener('click', function(e){
-    var ch=e.target.closest('.chip'); if(!ch || ch.dataset.q==null) return;
-    var qid=ch.dataset.q, k=ch.dataset.k;
+  /* chip taps in cover mode + sheet backdrop */
+  document.addEventListener('click',function(e){
+    var ch=e.target.closest('.chip[data-q]');
+    if(!ch) return;
+    var qid=ch.dataset.q, k=ch.dataset.k, q=byId(qid);
     S.revealed[qid]=S.revealed[qid]||{};
-    if(S.revealed[qid][k]) delete S.revealed[qid][k];
-    else S.revealed[qid][k]=true;
+    if(S.revealed[qid][k]) delete S.revealed[qid][k]; else S.revealed[qid][k]=true;
     save();
-    var q=byId(qid), ans=ansOf(q,+k);
     var open=!!S.revealed[qid][k];
-    ch.textContent = open? ans : (LABELS[+k]||'');
-    ch.classList.toggle('open', open);
+    ch.textContent = open?(ansOf(q,+k)||''):(LABELS[+k]||'');
+    ch.classList.toggle('open',open);
   });
-
-  function byId(id){ for(var i=0;i<QUIZ_DATA.length;i++) if(QUIZ_DATA[i].id===id) return QUIZ_DATA[i]; return null; }
 
   function updateModeBtn(){
-    var b=document.getElementById('modeBtn');
-    b.textContent = S.mode==='fill' ? '모드: 직접 입력' : '모드: 가림막 암기';
-    b.classList.toggle('on', S.mode==='cover');
+    var btn=document.getElementById('modeBtn');
+    btn.textContent = S.mode==='fill'?'모드: 직접 입력':'모드: 가림막 암기';
+    btn.classList.toggle('on',S.mode==='cover');
   }
 
-  /* ---------- boot ---------- */
-  S=load();
+  /* ---------------- boot ---------------- */
   updateModeBtn();
-  document.getElementById('randBtn').classList.toggle('on', !!S.rand);
-  document.getElementById('wrongBtn').classList.toggle('on', !!S.wrongOnly);
-  document.getElementById('weakBtn').classList.toggle('on', !!S.weakOnly);
-  renderStats();
-  renderList();
+  document.getElementById('randBtn').classList.toggle('on',!!S.rand);
+  document.getElementById('wrongBtn').classList.toggle('on',!!S.wrongOnly);
+  document.getElementById('weakBtn').classList.toggle('on',!!S.weakOnly);
+  renderHeaderStats(); renderChips(); renderList();
 })();
 </script>
 </body>
