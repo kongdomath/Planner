@@ -156,6 +156,11 @@ td:first-child{white-space:normal}
   <p><button id="resetBtn">학습 기록 초기화</button></p>
 </div>
 
+<script>
+window.__errors=[];
+window.addEventListener('error',function(e){window.__errors.push(String(e.message||e));});
+window.addEventListener('unhandledrejection',function(e){window.__errors.push(String(e.reason));});
+</script>
 <script src="data.js"></script>
 <script>
 (function(){
