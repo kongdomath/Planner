@@ -289,7 +289,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     return list;
   }
   function setName(){
-    if(S.retry && S.retry.length) return '다시 풀기 · '+S.retry.length+'문항';
+    if(S.retry && S.retry.length) return '틀린 문제 다시 풀기';
     if(S.dim==='topic') return S.topic==='all' ? '전체 단원' : S.topic;
     return S.quiz==='all' ? '전체 회차 (Quiz 1~11)' : 'Quiz '+S.quiz;
   }
