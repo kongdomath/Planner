@@ -214,10 +214,10 @@ th{background:#f1efe7;font-size:12px;font-weight:700;white-space:nowrap}
     <button type="button" data-tab="quiz">📝 온라인 Quiz</button>
     <button type="button" data-tab="stats">📊 단원별 통계</button>
   </nav>
-  <div class="filters" id="filters"></div>
 </div>
+<div class="filters" id="filters"></div>
 
-<main id="list"></main>
+<main id="list"><div class="empty">불러오는 중…</div></main>
 <div class="foot">
   <p>키워드 빵꾸노트 213개념 · 3,272빈칸 + 온라인 Quiz 1~11 · 71문항. 학습 상태·입력한 답은 이 기기 브라우저에만 저장됩니다.</p>
   <p><button id="resetBtn">학습 기록 초기화</button></p>
@@ -411,6 +411,34 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     for(var k in attrs) b.setAttribute(k,attrs[k]);
     return b;
   }
+  function setChipPct(b,pct){
+    if(pct==null) return;
+    var sm=b.querySelector('small');
+    if(!sm){ sm=el('small'); b.appendChild(sm); }
+    sm.textContent='· '+pct+'%';
+  }
+  function updateChipPcts(){
+    var ns=document.querySelectorAll('.qbtn[data-nunit]');
+    for(var i=0;i<ns.length;i++){
+      var no=parseInt(ns[i].getAttribute('data-nunit'),10);
+      var list=NOTES.filter(function(n){ return n.part===S.notePart&&n.unit===no; });
+      setChipPct(ns[i], list.length?Math.round(list.filter(noteKnown).length/list.length*100):0);
+    }
+    var qs=document.querySelectorAll('.qbtn[data-quiz]');
+    for(var j=0;j<qs.length;j++){
+      var v=qs[j].getAttribute('data-quiz');
+      var list2=v==='all'?QUESTS:QUESTS.filter(function(q){ return String(q.quiz)===v; });
+      setChipPct(qs[j], list2.length?Math.round(list2.filter(qKnown).length/list2.length*100):0);
+    }
+    var us=document.querySelectorAll('.qbtn[data-qno]');
+    for(var m=0;m<us.length;m++){
+      var v2=us[m].getAttribute('data-qno');
+      var list3=v2==='all'?QUESTS.filter(function(q){ return q.part===S.quizPart; })
+        :QUESTS.filter(function(q){ return q.part===S.quizPart&&String(q.unit)===v2; });
+      if(list3.length) setChipPct(us[m], Math.round(list3.filter(qKnown).length/list3.length*100));
+    }
+  }
+
   function buildFilters(){
     var f=$('filters'); f.textContent='';
     if(S.tab==='note') buildNoteFilters(f);
@@ -449,6 +477,10 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       r2.appendChild(qb);
     }
     f.appendChild(r2);
+    var tip=el('p','hint',S.noteMode==='cover'
+      ? '빈칸 칩을 탭하면 답이 열리고, 다시 탭하면 가려집니다.'
+      : '빈칸에 입력하고 채점을 누르면 맞음(✓)·틀림(✗)이 표시됩니다.');
+    f.appendChild(tip);
   }
   function buildQuizFilters(f){
     var r1=el('div','dimrow');
@@ -829,7 +861,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     S.graded[n.id]=g;
     var ok=0; for(var i=0;i<n.answers.length;i++) if(g[i]==='ok') ok++;
     S.status[n.id]=ok===n.answers.length?'O':(ok===0?'X':'T');
-    save(); rerenderCard(n.id); renderHeader(); maybeSummary();
+    save(); rerenderCard(n.id); renderHeader(); updateChipPcts(); maybeSummary();
   }
   function gradeQuiz(q){
     var card=document.querySelector('.card[data-id="'+CSS.escape(q.id)+'"]');
@@ -849,7 +881,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     S.graded[q.id]=g;
     var ok=qOkCount(q), tot=qTotal(q);
     S.status[q.id]=ok===tot?'O':(ok===0?'X':'T');
-    save(); rerenderCard(q.id); renderHeader(); maybeSummary();
+    save(); rerenderCard(q.id); renderHeader(); updateChipPcts(); maybeSummary();
   }
 
   /* ---------- summary ---------- */
@@ -954,7 +986,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
 
     if(S.statSort==='review') rows.sort(function(a,b){
       if(b.wrong!==a.wrong) return b.wrong-a.wrong;
-      var aa=a.acc==null?-1:a.acc, bb=b.acc==null?-1:b.acc;
+      var aa=a.acc==null?101:a.acc, bb=b.acc==null?101:b.acc;
       return aa-bb;
     });
 
@@ -981,8 +1013,8 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
         l3.appendChild(el('span',null,'· 노트 '+r.nk+'/'+r.notes+' 알았음'));
         if(r.qs) l3.appendChild(el('span',null,'· Quiz '+(r.qd?(r.qk+'/'+r.qd+' 정답'):'0/'+r.qs)));
         var sp=el('span','sp'); l3.appendChild(sp);
-        var nb=el('button',null,'노트 복습'); nb.type='button';
-        nb.setAttribute('data-notereview',r.u.key); l3.appendChild(nb);
+        var nb=el('button',null,r.wrong?'노트 복습':'단원 열기'); nb.type='button';
+        nb.setAttribute('data-notereview',r.u.key); nb.setAttribute('data-weak',r.wrong?'1':'0'); l3.appendChild(nb);
         if(r.qs&&r.qw){
           var qb=el('button','b','Quiz 오답'); qb.type='button';
           qb.setAttribute('data-quizretry',r.u.key); l3.appendChild(qb);
@@ -1098,7 +1130,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     if(b&&b.getAttribute('data-sort')){
       S.statSort=b.getAttribute('data-sort'); save(); buildFilters(); renderList(); return;
     }
-    if(b&&b.getAttribute('data-notereview')){ goNoteUnit(b.getAttribute('data-notereview'),true); return; }
+    if(b&&b.getAttribute('data-notereview')){ goNoteUnit(b.getAttribute('data-notereview'),b.getAttribute('data-weak')==='1'); return; }
     if(b&&b.getAttribute('data-quizretry')){ goQuizRetry(b.getAttribute('data-quizretry')); return; }
     if(b&&b.getAttribute('data-unitkey')){
       goNoteUnit(b.getAttribute('data-unitkey'),false); return;
@@ -1121,7 +1153,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     if(b.getAttribute('data-rate')!=null){
       var v=b.getAttribute('data-rate');
       if(S.status[id]===v) delete S.status[id]; else S.status[id]=v;
-      save(); rerenderCard(id); renderHeader(); maybeSummary(); return;
+      save(); rerenderCard(id); renderHeader(); updateChipPcts(); maybeSummary(); return;
     }
     if(isNote){
       var na=b.getAttribute('data-nact');
