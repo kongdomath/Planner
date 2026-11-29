@@ -218,8 +218,16 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     return inp;
   }
 
-  function blankNode(q, k){
+  function blankNode(q, k, seen){
     var wrap = el('span','blank');
+    if(S.mode==='fill' && seen && seen[k]){
+      var stat = el('span','chip open');
+      stat.textContent = LABELS[k]||'('+(k+1)+')';
+      stat.style.opacity='.75';
+      wrap.appendChild(stat);
+      return wrap;
+    }
+    if(seen) seen[k]=true;
     if(S.mode==='cover'){
       var b = el('button','chip');
       b.type='button';
@@ -246,37 +254,37 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     if(mk) mk.textContent = st==='ok'?'✓':'✗';
   }
 
-  function renderRich(parent, text, q){
+  function renderRich(parent, text, q, seen){
     var parts = String(text||'').split(/\[\[(\d+)\]\]/);
     for(var i=0;i<parts.length;i++){
       if(i%2===0){ if(parts[i]) parent.appendChild(document.createTextNode(parts[i])); }
-      else parent.appendChild(blankNode(q, parseInt(parts[i],10)));
+      else parent.appendChild(blankNode(q, parseInt(parts[i],10), seen));
     }
   }
 
   /* ---------- blocks ---------- */
-  function renderBlock(q, b){
+  function renderBlock(q, b, seen){
     var t=b.t;
     if(t==='li'){
-      var ul = el('ul','bul'); var li=el('li'); renderRich(li,b.v,q); ul.appendChild(li); return ul;
+      var ul = el('ul','bul'); var li=el('li'); renderRich(li,b.v,q,seen); ul.appendChild(li); return ul;
     }
-    if(t==='num'){ var d=el('div','num'); renderRich(d,b.v,q); return d; }
+    if(t==='num'){ var d=el('div','num'); renderRich(d,b.v,q,seen); return d; }
     if(t==='lab'){ var l=el('div','lab',b.v); return l; }
-    if(t==='sub'){ var s=el('div','sub'); renderRich(s,b.v,q); return s; }
-    if(t==='math'){ return el('pre','math', b.v.replace(/\[\[(\d+)\]\]/g, function(_,n){ return LABELS[+n]||''; })); }
+    if(t==='sub'){ var s=el('div','sub'); renderRich(s,b.v,q,seen); return s; }
+    if(t==='math'){ return el('pre','math', b.v.replace(/\[\[(\d+)\]\]/g, function(_,n){ return LABELS[+n]||''; }).replace(/\|/g,'\n')); }
     if(t==='table'){
       var wrap=el('div','tblwrap'); var tb=el('table');
       if(b.head){ var tr=el('tr'); b.head.forEach(function(h){ tr.appendChild(el('th',null,h)); }); tb.appendChild(tr); }
       b.rows.forEach(function(row){
         var tr=el('tr');
         row.forEach(function(c){
-          var td=el('td'); renderRich(td,c,q); tr.appendChild(td);
+          var td=el('td'); renderRich(td,c,q,seen); tr.appendChild(td);
         });
         tb.appendChild(tr);
       });
       wrap.appendChild(tb); return wrap;
     }
-    var p=el('p'); renderRich(p,b.v,q); return p;
+    var p=el('p'); renderRich(p,b.v,q,seen); return p;
   }
 
   /* ---------- card ---------- */
@@ -290,16 +298,17 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     head.appendChild(el('span','dot'+(st?' '+st:''), st||''));
     art.appendChild(head);
 
-    var qt=el('div','qtext'); renderRich(qt,q.q,q); art.appendChild(qt);
+    var seen={};
+    var qt=el('div','qtext'); renderRich(qt,q.q,q,seen); art.appendChild(qt);
 
     var body=el('div','body');
     (q.blocks||[]).forEach(function(b){
       if(b.t==='li'){
         var last=body.lastElementChild;
         if(last && last.classList && last.classList.contains('bul')){ 
-          var li=el('li'); renderRich(li,b.v,q); last.appendChild(li);
-        }else body.appendChild(renderBlock(q,b));
-      }else body.appendChild(renderBlock(q,b));
+          var li=el('li'); renderRich(li,b.v,q,seen); last.appendChild(li);
+        }else body.appendChild(renderBlock(q,b,seen));
+      }else body.appendChild(renderBlock(q,b,seen));
     });
     if(body.childNodes.length) art.appendChild(body);
 
@@ -308,7 +317,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       var lead=el('div','lead');
       q.lead.forEach(function(ai){
         var row=el('div','row'); row.dataset.ai=ai;
-        row.appendChild(el('span','lb','가나다라마'[ai] + ')'));
+        row.appendChild(el('span','lb', (q.lead.length===1 && q.answers.length===1) ? '답)' : ('가나다라마'[ai] + ')')));
         var inp=el('input'); inp.type='text'; inp.dataset.q=q.id; inp.dataset.lead=ai;
         inp.setAttribute('autocomplete','off'); inp.setAttribute('spellcheck','false');
         var cur=(S.inputs[q.id]||{})['L'+ai];
@@ -482,7 +491,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       var b=el('button','qbtn'+(on?' on':''));
       b.type='button'; b.dataset.quiz=qid;
       b.appendChild(document.createTextNode(label));
-      if(pctv!=null){ var sm=el('small',null,pctv+'%'); b.appendChild(sm); }
+      if(pctv!=null){ var sm=el('small',null,'· '+pctv+'%'); b.appendChild(sm); }
       return b;
     };
     var all=QUIZ_DATA.filter(function(q){ return S.status[q.id]==='O'; }).length;
