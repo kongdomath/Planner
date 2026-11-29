@@ -398,7 +398,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
   function seg(items,cur,attr){
     var s=el('div','seg');
     items.forEach(function(it){
-      var b=el('button'+(String(cur)===String(it[0])?' on':''),null,it[1]);
+      var b=el('button',String(cur)===String(it[0])?'on':'',it[1]);
       b.type='button'; b.setAttribute('data-'+attr,it[0]);
       s.appendChild(b);
     });
