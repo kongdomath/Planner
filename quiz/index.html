@@ -257,7 +257,7 @@ window.__errors=[];
 window.addEventListener('error',function(e){window.__errors.push(String(e.message||e));});
 window.addEventListener('unhandledrejection',function(e){window.__errors.push(String(e.reason));});
 </script>
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script>
 (function(){
   "use strict";
@@ -277,7 +277,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       status:{}, inputs:{}, graded:{}, revealed:{}, fix:{},
       tab:'note',
       notePart:'신론', noteUnit:1, noteMode:'cover', noteWeak:false, noteRetry:[],
-      quizDim:'quiz', quiz:'all', quizPart:'신론', quizNo:'all', quizMode:'fill',
+      quizDim:'quiz', quiz:'all', quizSeries:'all', quizPart:'신론', quizNo:'all', quizMode:'fill',
       rand:false, quizWeak:false, rnd:{}, retry:[],
       statSort:'review', summaryFor:null,
       paged:true, page:0, pageKey:''
@@ -298,6 +298,8 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       }catch(e){}
     }
     for(var k in d) if(!(k in s)) s[k]=d[k];
+    /* 이전 버전(교수학습이론 Quiz 1~11만)에서는 회차 = 교수학습이론 회차 */
+    if(s.quizSeries==null) s.quizSeries = (String(s.quiz)==='all') ? 'all' : '교수학습이론';
     return s;
   }
   var S=load();
@@ -375,6 +377,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       var set={}; S.retry.forEach(function(id){ set[id]=1; });
       list=list.filter(function(q){ return set[q.id]; });
     }else if(S.quizDim==='quiz'){
+      if(S.quizSeries!=='all') list=list.filter(function(q){ return q.series===S.quizSeries; });
       if(S.quiz!=='all') list=list.filter(function(q){ return String(q.quiz)===String(S.quiz); });
     }else{
       list=list.filter(function(q){ return q.part===S.quizPart; });
@@ -395,12 +398,17 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
   function quizSetName(){
     if(S.retry&&S.retry.length) return '틀린 문제 다시 풀기 · '+S.retry.length+'문항';
     var tail=' · '+visibleQuests().length+'문항'+(S.quizWeak?' (모름·헷갈림만)':'');
-    if(S.quizDim==='quiz') return (S.quiz==='all'?'전체 회차 (Quiz 1~11)':'Quiz '+S.quiz)+tail;
+    if(S.quizDim==='quiz'){
+      var base;
+      if(S.quiz==='all') base = S.quizSeries==='all' ? '전체 회차 (교수학습이론 11 + 교재연구반 7)' : S.quizSeries+' 전체 회차';
+      else base = (S.quizSeries==='all'?'':S.quizSeries+' ')+'Quiz '+S.quiz;
+      return base+tail;
+    }
     return (S.quizNo==='all'? S.quizPart+' 전체 단원' : noteUnitName(S.quizPart,parseInt(S.quizNo,10)))+tail;
   }
   function setKey(){
     if(S.tab==='note') return 'note:'+(S.noteRetry&&S.noteRetry.length?'retry:'+S.noteRetry.length:S.notePart+':'+S.noteUnit)+(S.noteWeak?'|w':'')+':'+S.noteMode;
-    return 'quiz:'+(S.retry&&S.retry.length?'retry:'+S.retry.length:S.quizDim+':'+(S.quizDim==='quiz'?S.quiz:S.quizPart+'-'+S.quizNo))+(S.quizWeak?'|k':'');
+    return 'quiz:'+(S.retry&&S.retry.length?'retry:'+S.retry.length:S.quizDim+':'+(S.quizDim==='quiz'?S.quizSeries+'/'+S.quiz:S.quizPart+'-'+S.quizNo))+(S.quizWeak?'|k':'');
   }
 
   /* ---------- header ---------- */
@@ -463,7 +471,8 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     var qs=document.querySelectorAll('.qbtn[data-quiz]');
     for(var j=0;j<qs.length;j++){
       var v=qs[j].getAttribute('data-quiz');
-      var list2=v==='all'?QUESTS:QUESTS.filter(function(q){ return String(q.quiz)===v; });
+      var pool=S.quizSeries==='all'?QUESTS:QUESTS.filter(function(q){ return q.series===S.quizSeries; });
+      var list2=v==='all'?pool:pool.filter(function(q){ return String(q.quiz)===v; });
       setChipPct(qs[j], list2.length?Math.round(list2.filter(qKnown).length/list2.length*100):0);
     }
     var us=document.querySelectorAll('.qbtn[data-qno]');
@@ -533,15 +542,24 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     f.appendChild(r1);
 
     if(S.quizDim==='quiz'){
+      var rs=el('div','dimrow');
+      rs.appendChild(seg([['all','전체'],['교수학습이론','교수학습이론'],['교재연구반','교재연구반']],S.quizSeries,'qseries'));
+      f.appendChild(rs);
       var row=el('div','qrow');
-      var all=QUESTS.filter(qKnown).length;
-      row.appendChild(chip('전체',{'data-quiz':'all'},S.quiz==='all',Math.round(all/QUESTS.length*100)));
-      for(var i=1;i<=11;i++){
-        var qs=QUESTS.filter(function(q){ return q.quiz===i; });
-        if(!qs.length) continue;
+      var pool=S.quizSeries==='all'?QUESTS:QUESTS.filter(function(q){ return q.series===S.quizSeries; });
+      var rounds=[];
+      if(S.quizSeries!=='all'){
+        pool.forEach(function(q){ if(rounds.indexOf(q.quiz)<0) rounds.push(q.quiz); });
+        rounds.sort(function(a,b){ return a-b; });
+      }
+      var all=pool.filter(qKnown).length;
+      row.appendChild(chip(S.quizSeries==='all'?'전체 회차':'전체',{'data-quiz':'all'},S.quiz==='all',
+        pool.length?Math.round(all/pool.length*100):0));
+      rounds.forEach(function(i){
+        var qs=pool.filter(function(q){ return q.quiz===i; });
         var o=qs.filter(qKnown).length;
         row.appendChild(chip('Quiz '+i,{'data-quiz':String(i)},String(S.quiz)===String(i),Math.round(o/qs.length*100)));
-      }
+      });
       f.appendChild(row);
     }else{
       var rp=el('div','dimrow');
@@ -787,7 +805,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
   function quizCard(q){
     var art=el('article','card'); art.setAttribute('data-id',q.id);
     var head=el('div','chead');
-    head.appendChild(el('span','tag','Quiz '+q.quiz+' · Q'+q.n));
+    head.appendChild(el('span','tag',(q.series==='교재연구반'?'교재연구반 ':'')+'Quiz '+q.quiz+' · Q'+q.n));
     var u=unitOf(q.part,q.unit);
     head.appendChild(el('span','utag',(u?u.part+' '+u.no+'. '+u.short:q.part+' '+q.unit)));
     var st=S.status[q.id];
@@ -876,7 +894,7 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
       var nb=(S.noteRetry&&S.noteRetry.length)?'r'+S.noteRetry.slice().sort().join(','):S.notePart+':'+S.noteUnit;
       return 'note|'+nb+(S.noteWeak?'|w':'')+'|'+S.noteMode;
     }
-    var qb=(S.retry&&S.retry.length)?'r'+S.retry.slice().sort().join(','):S.quizDim+':'+(S.quizDim==='quiz'?S.quiz:S.quizPart+'-'+S.quizNo);
+    var qb=(S.retry&&S.retry.length)?'r'+S.retry.slice().sort().join(','):S.quizDim+':'+(S.quizDim==='quiz'?S.quizSeries+'/'+S.quiz:S.quizPart+'-'+S.quizNo);
     return 'quiz|'+qb+(S.quizWeak?'|k':'')+'|'+S.quizMode+(S.rand?'|rnd':'');
   }
   function syncPage(len){
@@ -1215,6 +1233,10 @@ window.addEventListener('unhandledrejection',function(e){window.__errors.push(St
     }
     if(b&&b.getAttribute('data-dim')){
       S.quizDim=b.getAttribute('data-dim'); S.retry=[]; S.summaryFor=null;
+      save(); renderHeader(); buildFilters(); renderList(); return;
+    }
+    if(b&&b.getAttribute('data-qseries')){
+      S.quizSeries=b.getAttribute('data-qseries'); S.quiz='all'; S.retry=[]; S.summaryFor=null;
       save(); renderHeader(); buildFilters(); renderList(); return;
     }
     if(b&&b.getAttribute('data-quiz')!=null){
